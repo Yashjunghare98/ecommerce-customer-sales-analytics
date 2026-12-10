@@ -39,12 +39,13 @@ JOIN order_items i ON i.order_id = o.order_id
 JOIN customers c   ON c.customer_id = o.customer_id
 WHERE o.order_status NOT IN ('canceled', 'unavailable');
 
--- Q5. Repeat purchase analysis (by real person, not customer_id)
+-- Q5. Repeat purchase analysis (by real person; only orders with items)
 WITH purchases AS (
     SELECT c.customer_unique_id,
            COUNT(DISTINCT o.order_id) AS orders
     FROM orders o
-    JOIN customers c ON c.customer_id = o.customer_id
+    JOIN order_items i ON i.order_id = o.order_id
+    JOIN customers c   ON c.customer_id = o.customer_id
     WHERE o.order_status NOT IN ('canceled', 'unavailable')
     GROUP BY c.customer_unique_id
 )
