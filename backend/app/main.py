@@ -6,6 +6,8 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.database.session import get_db
 from app.routes import auth, dashboard
+from app.routes import auth, dashboard, sales
+app.include_router(sales.router)
 
 app = FastAPI(
     title="ShopInsight API",
