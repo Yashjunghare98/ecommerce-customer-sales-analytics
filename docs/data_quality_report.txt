@@ -1,0 +1,39 @@
+ShopInsight data quality report (2026-12-10T11:03:27)
+
+Row counts:
+  product_category_translation          71
+  geolocation                       19,015
+  customers                         99,441
+  sellers                            3,095
+  products                          32,951
+  orders                            99,441
+  order_items                      112,650
+  order_payments                   103,886
+  order_reviews                     99,224
+
+Cleaning log:
+  [products] missing category set to 'unknown': 610
+  [products] categories without English name: ['pc_gamer', 'portateis_cozinha_e_preparadores_de_alimentos']: 623
+  [geolocation] rows collapsed to one per zip prefix: 981,148
+  [customers] duplicate customer_id removed: 0
+  [orders] duplicate order_id removed: 0
+  [order_items] duplicate (order_id, order_item_id) removed: 0
+  [order_payments] duplicate (order_id, payment_sequential) removed: 0
+  [order_reviews] duplicate (review_id, order_id) removed: 0
+  [products] manual English category names applied: 13
+  [orders] orphan rows removed (no matching customer_id): 0
+  [order_items] orphan rows removed (no matching order_id): 0
+  [order_items] orphan rows removed (no matching product_id): 0
+  [order_items] orphan rows removed (no matching seller_id): 0
+  [order_payments] orphan rows removed (no matching order_id): 0
+  [order_reviews] orphan rows removed (no matching order_id): 0
+
+Quality checks:
+  [REVIEW] Orders without items: 775
+  [REVIEW] Orders without payments: 1
+  [REVIEW] Delivered orders missing delivery date: 8
+  [PASS] Delivery date earlier than purchase date: 0
+  [PASS] Negative or zero item prices: 0
+  [PASS] Negative payment values: 0
+  [REVIEW] Customers with zip code missing in geolocation: 278
+  [REVIEW] Sellers with zip code missing in geolocation: 7

@@ -1,0 +1,134 @@
+{
+  "run_started": "2026-12-10T10:57:39",
+  "run_finished": "2026-12-10T11:03:27",
+  "row_counts": {
+    "product_category_translation": 71,
+    "geolocation": 19015,
+    "customers": 99441,
+    "sellers": 3095,
+    "products": 32951,
+    "orders": 99441,
+    "order_items": 112650,
+    "order_payments": 103886,
+    "order_reviews": 99224
+  },
+  "cleaning_log": [
+    {
+      "table": "products",
+      "action": "missing category set to 'unknown'",
+      "rows_affected": 610
+    },
+    {
+      "table": "products",
+      "action": "categories without English name: ['pc_gamer', 'portateis_cozinha_e_preparadores_de_alimentos']",
+      "rows_affected": 623
+    },
+    {
+      "table": "geolocation",
+      "action": "rows collapsed to one per zip prefix",
+      "rows_affected": 981148
+    },
+    {
+      "table": "customers",
+      "action": "duplicate customer_id removed",
+      "rows_affected": 0
+    },
+    {
+      "table": "orders",
+      "action": "duplicate order_id removed",
+      "rows_affected": 0
+    },
+    {
+      "table": "order_items",
+      "action": "duplicate (order_id, order_item_id) removed",
+      "rows_affected": 0
+    },
+    {
+      "table": "order_payments",
+      "action": "duplicate (order_id, payment_sequential) removed",
+      "rows_affected": 0
+    },
+    {
+      "table": "order_reviews",
+      "action": "duplicate (review_id, order_id) removed",
+      "rows_affected": 0
+    },
+    {
+      "table": "products",
+      "action": "manual English category names applied",
+      "rows_affected": 13
+    },
+    {
+      "table": "orders",
+      "action": "orphan rows removed (no matching customer_id)",
+      "rows_affected": 0
+    },
+    {
+      "table": "order_items",
+      "action": "orphan rows removed (no matching order_id)",
+      "rows_affected": 0
+    },
+    {
+      "table": "order_items",
+      "action": "orphan rows removed (no matching product_id)",
+      "rows_affected": 0
+    },
+    {
+      "table": "order_items",
+      "action": "orphan rows removed (no matching seller_id)",
+      "rows_affected": 0
+    },
+    {
+      "table": "order_payments",
+      "action": "orphan rows removed (no matching order_id)",
+      "rows_affected": 0
+    },
+    {
+      "table": "order_reviews",
+      "action": "orphan rows removed (no matching order_id)",
+      "rows_affected": 0
+    }
+  ],
+  "quality_checks": [
+    {
+      "check": "Orders without items",
+      "bad_rows": 775,
+      "status": "REVIEW"
+    },
+    {
+      "check": "Orders without payments",
+      "bad_rows": 1,
+      "status": "REVIEW"
+    },
+    {
+      "check": "Delivered orders missing delivery date",
+      "bad_rows": 8,
+      "status": "REVIEW"
+    },
+    {
+      "check": "Delivery date earlier than purchase date",
+      "bad_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "Negative or zero item prices",
+      "bad_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "Negative payment values",
+      "bad_rows": 0,
+      "status": "PASS"
+    },
+    {
+      "check": "Customers with zip code missing in geolocation",
+      "bad_rows": 278,
+      "status": "REVIEW"
+    },
+    {
+      "check": "Sellers with zip code missing in geolocation",
+      "bad_rows": 7,
+      "status": "REVIEW"
+    }
+  ]
+}
