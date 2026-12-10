@@ -61,7 +61,11 @@ CREATE TABLE orders (
     order_approved_at             TIMESTAMP,
     order_delivered_carrier_date  TIMESTAMP,
     order_delivered_customer_date TIMESTAMP,
-    order_estimated_delivery_date TIMESTAMP
+    order_estimated_delivery_date TIMESTAMP,
+    delivery_days                 NUMERIC(8,2),
+    delivery_delay_days           NUMERIC(8,2),
+    is_late                       BOOLEAN,
+    purchase_month                DATE
 );
 
 CREATE TABLE order_items (
@@ -72,6 +76,7 @@ CREATE TABLE order_items (
     shipping_limit_date TIMESTAMP,
     price               NUMERIC(10,2) NOT NULL,
     freight_value       NUMERIC(10,2) NOT NULL,
+    item_total          NUMERIC(10,2),
     PRIMARY KEY (order_id, order_item_id)
 );
 
