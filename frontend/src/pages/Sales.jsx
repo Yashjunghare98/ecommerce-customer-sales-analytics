@@ -14,7 +14,10 @@ const num = (n) => Number(n).toLocaleString('en-US')
 const COLORS = ['#059669', '#10b981', '#34d399', '#6ee7b7', '#a7f3d0']
 const GRANULARITIES = [['day', 'Daily'], ['week', 'Weekly'], ['month', 'Monthly']]
 
-const growthHint = (g) => (g === null || g === undefined ? 'No prior-period data' : `${g >= 0 ? '+' : ''}${g}% vs previous period`)
+const growthHint = (g, prevOrders) =>
+  g === null || g === undefined || prevOrders < 500
+    ? 'No comparable previous period'
+    : `${g >= 0 ? '+' : ''}${g}% vs previous period`
 
 export default function Sales() {
   const [start, setStart] = useState('2017-01-01')
@@ -73,9 +76,9 @@ export default function Sales() {
       {s && (
         <>
           <div className="grid gap-4 sm:grid-cols-3">
-            <KpiCard label="Revenue" value={brl(s.revenue)} hint={growthHint(s.revenue_growth_pct)} icon={DollarSign} />
-            <KpiCard label="Orders" value={num(s.orders)} hint={growthHint(s.orders_growth_pct)} icon={ShoppingCart} />
-            <KpiCard label="Average Order Value" value={brl(s.avg_order_value)} hint={growthHint(s.aov_growth_pct)} icon={Receipt} />
+            <KpiCard label="Revenue" value={brl(s.revenue)} hint={growthHint(s.revenue_growth_pct, s.previous.orders)} icon={DollarSign} />
+            <KpiCard label="Orders" value={num(s.orders)} hint={growthHint(s.orders_growth_pct, s.previous.orders)} icon={ShoppingCart} />
+            <KpiCard label="Average Order Value" value={brl(s.avg_order_value)} hint={growthHint(s.aov_growth_pct, s.previous.orders)} icon={Receipt} />
           </div>
           <p className="-mt-3 text-xs text-slate-400">
             Previous period: {s.previous_start} to {s.previous_end} (same length as the selected range).
