@@ -10,6 +10,7 @@ import Customers from './pages/Customers'
 import Products from './pages/Products'
 import Regions from './pages/Regions'
 import Orders from './pages/Orders'
+import Reports from './pages/Reports'
 
 export default function App() {
   return (
@@ -24,7 +25,7 @@ export default function App() {
             <Route path="/products" element={<Products />} />
             <Route path="/regions" element={<Regions />} />
             <Route path="/orders" element={<Orders />} />
-            <Route path="/reports" element={<ComingSoon title="Reports" />} />
+            <Route path="/reports" element={<Reports />} />
             <Route path="/admin" element={<ComingSoon title="Admin Panel" />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
