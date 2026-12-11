@@ -26,6 +26,25 @@ All numbers below are reconciled directly against PostgreSQL (`sql/analysis_quer
 
 ---
 
+---
+
+## Screenshots
+
+### Executive Dashboard
+![Executive Dashboard](screenshots/01-executive-dashboard.png)
+
+### Sales Analytics
+![Sales Analytics](screenshots/02-sales-analytics.png)
+
+### Customer Segmentation & Cohort Retention
+![Customer Analytics](screenshots/03-customer-cohorts.png)
+
+### Orders Explorer & Detail Drawer
+![Orders Explorer](screenshots/04-orders-explorer.png)
+
+### Admin Panel & Data Quality Diagnostics
+![Admin Panel](screenshots/05-admin-panel.png)
+
 ## System Architecture
 
 ```text
