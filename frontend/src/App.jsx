@@ -4,13 +4,13 @@ import ProtectedRoute from './components/ProtectedRoute'
 import DashboardLayout from './layouts/DashboardLayout'
 import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
-import ComingSoon from './pages/ComingSoon'
 import Sales from './pages/Sales'
 import Customers from './pages/Customers'
 import Products from './pages/Products'
 import Regions from './pages/Regions'
 import Orders from './pages/Orders'
 import Reports from './pages/Reports'
+import Admin from './pages/Admin'
 
 export default function App() {
   return (
@@ -26,7 +26,7 @@ export default function App() {
             <Route path="/regions" element={<Regions />} />
             <Route path="/orders" element={<Orders />} />
             <Route path="/reports" element={<Reports />} />
-            <Route path="/admin" element={<ComingSoon title="Admin Panel" />} />
+            <Route path="/admin" element={<Admin />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

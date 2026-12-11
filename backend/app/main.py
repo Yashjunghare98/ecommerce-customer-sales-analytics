@@ -3,7 +3,7 @@ from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
-from app.routes import auth, dashboard, sales, customers, products, regions, orders, reports
+from app.routes import auth, dashboard, sales, customers, products, regions, orders, reports, admin
 from app.core.config import settings
 from app.database.session import get_db
 
@@ -30,6 +30,7 @@ app.include_router(products.router)
 app.include_router(regions.router)
 app.include_router(orders.router)
 app.include_router(reports.router)
+app.include_router(admin.router)
 
 @app.get("/health", tags=["System"])
 def health(db: Session = Depends(get_db)):
