@@ -3,10 +3,10 @@ from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
-
+from app.routes import auth, dashboard, sales, customers
 from app.core.config import settings
 from app.database.session import get_db
-from app.routes import auth, dashboard, sales
+
 
 app = FastAPI(
     title="ShopInsight API",
@@ -25,7 +25,7 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(dashboard.router)
 app.include_router(sales.router)
-
+app.include_router(customers.router)
 
 @app.get("/health", tags=["System"])
 def health(db: Session = Depends(get_db)):
