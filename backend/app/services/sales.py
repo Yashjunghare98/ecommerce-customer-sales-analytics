@@ -37,8 +37,13 @@ def _totals(db: Session, start: date, end: date) -> dict:
     }
 
 
-def _growth(current: float, previous: float):
-    return round(100.0 * (current - previous) / previous, 2) if previous else None
+MIN_COMPARABLE_ORDERS = 500
+
+
+def _growth(current: float, previous: float, prev_orders: int):
+    if not previous or prev_orders < MIN_COMPARABLE_ORDERS:
+        return None
+    return round(100.0 * (current - previous) / previous, 2)
 
 
 def get_summary(db: Session, start: date, end: date) -> dict:
@@ -47,16 +52,16 @@ def get_summary(db: Session, start: date, end: date) -> dict:
     prev_end = start - timedelta(days=1)
     prev_start = prev_end - timedelta(days=days - 1)
     prev = _totals(db, prev_start, prev_end)
+    prev_orders = prev["orders"]
     return {
         "start": start.isoformat(), "end": end.isoformat(),
         "previous_start": prev_start.isoformat(), "previous_end": prev_end.isoformat(),
         **cur,
         "previous": prev,
-        "revenue_growth_pct": _growth(cur["revenue"], prev["revenue"]),
-        "orders_growth_pct": _growth(cur["orders"], prev["orders"]),
-        "aov_growth_pct": _growth(cur["avg_order_value"], prev["avg_order_value"]),
+        "revenue_growth_pct": _growth(cur["revenue"], prev["revenue"], prev_orders),
+        "orders_growth_pct": _growth(cur["orders"], prev["orders"], prev_orders),
+        "aov_growth_pct": _growth(cur["avg_order_value"], prev["avg_order_value"], prev_orders),
     }
-
 
 def get_trend(db: Session, start: date, end: date, granularity: str) -> list[dict]:
     unit = TRUNC[granularity]
