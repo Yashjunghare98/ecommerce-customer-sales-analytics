@@ -3,6 +3,7 @@
 Revenue = item prices on orders not 'canceled' or 'unavailable'.
 The date filter applies to order_purchase_timestamp; the end date is inclusive.
 """
+from app.core.cache import ttl_cache
 from datetime import date, timedelta
 
 from sqlalchemy import text
@@ -45,7 +46,7 @@ def _growth(current: float, previous: float, prev_orders: int):
         return None
     return round(100.0 * (current - previous) / previous, 2)
 
-
+@ttl_cache()
 def get_summary(db: Session, start: date, end: date) -> dict:
     cur = _totals(db, start, end)
     days = (end - start).days + 1
@@ -63,6 +64,7 @@ def get_summary(db: Session, start: date, end: date) -> dict:
         "aov_growth_pct": _growth(cur["avg_order_value"], prev["avg_order_value"], prev_orders),
     }
 
+@ttl_cache()
 def get_trend(db: Session, start: date, end: date, granularity: str) -> list[dict]:
     unit = TRUNC[granularity]
     rows = db.execute(text(f"""
@@ -82,7 +84,7 @@ def get_trend(db: Session, start: date, end: date, granularity: str) -> list[dic
         for r in rows
     ]
 
-
+@ttl_cache()
 def get_payment_methods(db: Session, start: date, end: date) -> list[dict]:
     rows = db.execute(text(f"""
         SELECT p.payment_type,
@@ -102,7 +104,7 @@ def get_payment_methods(db: Session, start: date, end: date) -> list[dict]:
         for r in rows
     ]
 
-
+@ttl_cache()
 def get_category_sales(db: Session, start: date, end: date, limit: int) -> list[dict]:
     rows = db.execute(text(f"""
         SELECT p.product_category_name_english AS category,

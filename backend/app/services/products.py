@@ -1,4 +1,5 @@
 """Product analytics queries. Uses the same revenue filter as the dashboard."""
+from app.core.cache import ttl_cache
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
@@ -13,7 +14,7 @@ LATEST_REVIEWS = """
     )
 """
 
-
+@ttl_cache()
 def get_top_products(db: Session, limit: int = 10) -> list[dict]:
     rows = db.execute(text(f"""
         SELECT i.product_id,
@@ -35,7 +36,7 @@ def get_top_products(db: Session, limit: int = 10) -> list[dict]:
         for r in rows
     ]
 
-
+@ttl_cache()
 def get_category_performance(db: Session) -> list[dict]:
     # Reviews are averaged per order, so multi-item orders don't count twice
     rows = db.execute(text(f"""
@@ -75,7 +76,7 @@ def get_category_performance(db: Session) -> list[dict]:
         for r in rows
     ]
 
-
+@ttl_cache()
 def get_review_distribution(db: Session) -> list[dict]:
     # All order statuses: this describes reviews, not revenue
     rows = db.execute(text(f"""
@@ -89,7 +90,7 @@ def get_review_distribution(db: Session) -> list[dict]:
     """)).all()
     return [{"score": r.score, "orders": r.orders, "pct": float(r.pct)} for r in rows]
 
-
+@ttl_cache()
 def get_low_performers(db: Session, limit: int = 10, min_orders: int = 20) -> list[dict]:
     # "Low performer" = lowest average review among products with enough reviewed orders
     rows = db.execute(text(f"""

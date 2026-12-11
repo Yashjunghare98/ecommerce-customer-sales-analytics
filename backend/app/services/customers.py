@@ -1,4 +1,5 @@
 """Customer analytics. Customers = customer_unique_id (real people)."""
+from app.core.cache import ttl_cache
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
@@ -20,7 +21,7 @@ WITH person AS (
 )
 """
 
-
+@ttl_cache()
 def get_summary(db: Session) -> dict:
     r = db.execute(text(PERSON_CTE + """
         SELECT COUNT(*)                          AS customers,
@@ -39,7 +40,7 @@ def get_summary(db: Session) -> dict:
         "clv_note": "Observed value over the dataset period (about 2 years), not a forecast.",
     }
 
-
+@ttl_cache()
 def get_repeat_distribution(db: Session) -> list[dict]:
     rows = db.execute(text(PERSON_CTE + """
         SELECT CASE WHEN orders = 1 THEN '1 order'
@@ -51,7 +52,7 @@ def get_repeat_distribution(db: Session) -> list[dict]:
     """)).all()
     return [{"segment": r.segment, "customers": r.customers, "pct": float(r.pct)} for r in rows]
 
-
+@ttl_cache()
 def get_segments(db: Session) -> list[dict]:
     """Rule-based RFM segments (97% bought once, so quintiles are meaningless)."""
     rows = db.execute(text(PERSON_CTE + """
@@ -78,7 +79,7 @@ def get_segments(db: Session) -> list[dict]:
     return [{"segment": r.segment, "customers": r.customers, "revenue": float(r.revenue),
              "avg_spend": float(r.avg_spend), "avg_recency_days": int(r.avg_recency_days)} for r in rows]
 
-
+@ttl_cache()
 def get_cohorts(db: Session) -> dict:
     """Cohort = month of first purchase; retention = share ordering again in month N."""
     rows = db.execute(text(f"""

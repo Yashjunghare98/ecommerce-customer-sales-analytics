@@ -1,10 +1,11 @@
 """Regional analytics queries. Uses the same VALID revenue filter as the dashboard."""
+from app.core.cache import ttl_cache
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app.services.dashboard import VALID
 
-
+@ttl_cache()
 def get_state_performance(db: Session) -> list[dict]:
     """State-level revenue, orders, unique customers, AOV, delivery metrics, and average coordinates."""
     rows = db.execute(text(f"""
@@ -81,7 +82,7 @@ def get_state_performance(db: Session) -> list[dict]:
         for r in rows
     ]
 
-
+@ttl_cache()
 def get_top_cities(db: Session, state: str | None = None, limit: int = 15) -> list[dict]:
     """City-wise customers, orders, and revenue (optionally filtered by 2-letter state code)."""
     state_filter = "AND TRIM(c.state) = :state" if state else ""
@@ -127,7 +128,7 @@ def get_top_cities(db: Session, state: str | None = None, limit: int = 15) -> li
         for r in rows
     ]
 
-
+@ttl_cache()
 def get_geo_coverage(db: Session) -> dict:
     """Counts customer records and unique customers missing zip coordinates in geolocation."""
     row = db.execute(text("""
