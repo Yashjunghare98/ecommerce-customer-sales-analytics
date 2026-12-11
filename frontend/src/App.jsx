@@ -7,6 +7,7 @@ import Dashboard from './pages/Dashboard'
 import ComingSoon from './pages/ComingSoon'
 import Sales from './pages/Sales'
 import Customers from './pages/Customers'
+import Products from './pages/Products'
 
 export default function App() {
   return (
@@ -18,7 +19,7 @@ export default function App() {
             <Route path="/" element={<Dashboard />} />
             <Route path="/sales" element={<Sales />} />
             <Route path="/customers" element={<Customers />} />
-            <Route path="/products" element={<ComingSoon title="Product Analytics" />} />
+            <Route path="/products" element={<Products />} />
             <Route path="/regions" element={<ComingSoon title="Regional Analytics" />} />
             <Route path="/orders" element={<ComingSoon title="Orders Management" />} />
             <Route path="/reports" element={<ComingSoon title="Reports" />} />
