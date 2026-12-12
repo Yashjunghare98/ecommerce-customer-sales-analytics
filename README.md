@@ -4,6 +4,21 @@
 
 ---
 
+## Live Deployment & Demo Access
+
+- **Live Web App (Vercel):** [https://ecommerce-customer-sales-analytics-wheat.vercel.app](https://ecommerce-customer-sales-analytics-wheat.vercel.app)
+- **Backend REST API & Swagger Docs (Render):** [https://ecommerce-customer-sales-analytics.onrender.com/docs](https://ecommerce-customer-sales-analytics.onrender.com/docs)
+- **Database Health Check:** [https://ecommerce-customer-sales-analytics.onrender.com/health](https://ecommerce-customer-sales-analytics.onrender.com/health)
+
+> **Cold-Start Note:** The FastAPI backend and PostgreSQL database run on Render's free tier and spin down after 15 minutes of inactivity. If the app has been idle, the first login or data request may take ~45–50 seconds while the server wakes up.
+
+### Demo Access
+- **Standard User Role (`user`):** Click **Register** on the `/login` page to create an account in seconds—new registrations default to the `user` role with full access to all analytics views, filters, and CSV/Excel report exports.
+
+---
+
+---
+
 ## Key Verified Metrics & Business Findings
 
 All numbers below are reconciled directly against PostgreSQL (`sql/analysis_queries.sql`) and verified via automated API assertions (`backend/verify_api.py`):
